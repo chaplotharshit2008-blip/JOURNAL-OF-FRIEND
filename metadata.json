@@ -1,0 +1,6 @@
+{
+  "name": "Chanchal — A Personal Digital Journal",
+  "description": "A warm, private-feeling digital sanctuary for Chanchal to reflect on her day and share her thoughts directly with Harshit.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
