@@ -162,7 +162,7 @@ export default function App() {
       if (!response.ok || !payload?.ok) {
         setErrorMessage(
           payload?.error ||
-            'Could not send your journal entry right now. Your words are safe — please try again.'
+            `Could not send your journal entry right now (status ${response.status}). Your words are safe — please try again.`
         );
         return;
       }
@@ -228,15 +228,15 @@ export default function App() {
 
               <div className="mt-6 hidden w-full max-w-sm space-y-4 border-t border-white/[0.08] pt-6 text-xs leading-relaxed text-slate-400 lg:block">
                 <div>
-                  <p className="font-medium text-slate-200">No limits, no pressure</p>
+                  <p className="font-medium text-slate-200">Take your time, there’s no rush.</p>
                   <p className="mt-1">
-                    Share a single sentence or pour out your entire evening. Your words are kept intact with every line break.
+                    Share just a single line or write out your whole day, what was special today for you. Every word and pause you leave will be kept just as you wrote it.
                   </p>
                 </div>
                 <div>
-                  <p className="font-medium text-slate-200">Where your entry goes</p>
+                  <p className="font-medium text-slate-200">Where your words go:</p>
                   <p className="mt-1">
-                    Your journal entries will be sent directly to Harshit&apos;s Telegram account.
+                    Your notes will be quietly sent straight to My Telegram.
                   </p>
                 </div>
               </div>

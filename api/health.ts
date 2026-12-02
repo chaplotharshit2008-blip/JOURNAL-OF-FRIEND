@@ -1,20 +1,23 @@
 import type { IncomingMessage, ServerResponse } from 'node:http';
-import { isTelegramConfigured } from '../lib/journalService';
 
-interface VercelResponse extends ServerResponse {
-  status: (code: number) => VercelResponse;
-  json: (data: unknown) => void;
-}
-
-export default function handler(req: IncomingMessage, res: VercelResponse) {
+export default function handler(req: IncomingMessage, res: ServerResponse) {
   res.setHeader('X-Content-Type-Options', 'nosniff');
+  res.setHeader('Content-Type', 'application/json; charset=utf-8');
+
   if (req.method !== 'GET') {
-    res.status(405).json({ ok: false, error: 'Method not allowed.' });
+    res.statusCode = 405;
+    res.end(JSON.stringify({ ok: false, error: 'Method not allowed.' }));
     return;
   }
 
-  res.status(200).json({
-    ok: true,
-    telegramConfigured: isTelegramConfigured(),
-  });
+  const hasToken = Boolean(process.env.TELEGRAM_BOT_TOKEN?.trim());
+  const hasChatId = Boolean(process.env.TELEGRAM_CHAT_ID?.trim());
+
+  res.statusCode = 200;
+  res.end(
+    JSON.stringify({
+      ok: true,
+      telegramConfigured: hasToken && hasChatId,
+    })
+  );
 }
