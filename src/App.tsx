@@ -135,7 +135,7 @@ export default function App() {
     setErrorMessage(null);
 
     try {
-      const response = await fetch('/api/journal', {
+      const response = await fetch('/api/submit', {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',

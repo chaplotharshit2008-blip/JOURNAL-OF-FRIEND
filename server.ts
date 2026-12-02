@@ -38,7 +38,7 @@ async function startServer() {
     });
   });
 
-  app.post('/api/journal', async (req, res) => {
+  app.post(['/api/submit', '/api/journal'], async (req, res) => {
     // Reject cross-origin writes if an explicit mismatched Origin header is sent
     const origin = req.headers.origin;
     const host = req.headers['x-forwarded-host'] || req.headers.host;
@@ -75,7 +75,7 @@ async function startServer() {
     res.status(200).json(result);
   });
 
-  app.all('/api/journal', (_req, res) => {
+  app.all(['/api/submit', '/api/journal'], (_req, res) => {
     res.status(405).json({ ok: false, error: 'Method not allowed.' });
   });
 

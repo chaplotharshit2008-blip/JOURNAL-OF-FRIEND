@@ -9,7 +9,7 @@ A warm, private-feeling digital journal crafted specifically for **Chanchal**, w
 ## Features
 
 - **Two-Stage Journaling Flow**: Mood selection (*Very Good*, *Good*, or *Bad*) followed by a distraction-free writing space that preserves her mood selection and text if she switches back.
-- **Direct Telegram Delivery**: Secure server-side `/api/journal` endpoint sends formatted entries directly to Harshit's Telegram chat using the official Telegram Bot API.
+- **Direct Telegram Delivery**: Secure server-side `/api/submit` endpoint sends formatted entries directly to Harshit's Telegram chat using the official Telegram Bot API.
 - **Long-Entry Safety**: Automatically splits entries longer than Telegram's 4,096-character limit into cleanly numbered messages while preserving line breaks, emojis, and special characters.
 - **Asia/Kolkata Timezone**: Automatically stamps every entry with the current date and time in IST.
 - **Duplicate & Abuse Protection**: Prevents accidental double-submissions and applies gentle rate limiting.
